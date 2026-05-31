@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Don't Stay in your Lane</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app" aria-label="Don't Stay in your Lane roadmap map">
+      <header class="topbar">
+        <div class="brand">
+          <p class="kicker">ROADMAP FIELD</p>
+          <h1>Don't Stay in your Lane</h1>
+        </div>
+        <nav class="controls" aria-label="map controls">
+          <button id="addStone" type="button" title="Add stone">+</button>
+          <button id="centerView" type="button" title="Center view">◎</button>
+          <button id="clearMap" type="button" title="Clear map">×</button>
+        </nav>
+      </header>
+
+      <section id="viewport" class="viewport" aria-label="infinite roadmap canvas">
+        <div id="world" class="world">
+          <div class="field-fixed" aria-hidden="true">
+            <div class="center-circle"></div>
+            <div class="center-dot"></div>
+          </div>
+          <svg id="claimLayer" class="claim-layer" width="12000" height="12000" aria-hidden="true"></svg>
+          <svg id="trailLayer" class="trail-layer" width="12000" height="12000" aria-hidden="true">
+            <defs>
+              <marker id="arrowHead" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto">
+                <path d="M 0 0 L 10 6 L 0 12 z"></path>
+              </marker>
+            </defs>
+          </svg>
+          <svg id="previewLayer" class="preview-layer" width="12000" height="12000" aria-hidden="true"></svg>
+          <div id="notesLayer" class="notes-layer"></div>
+          <div id="stonesLayer" class="stones-layer"></div>
+        </div>
+      </section>
+
+      <aside class="status" aria-live="polite">
+        <span id="stoneCount">0 stones</span>
+        <span id="zoomLevel">100%</span>
+      </aside>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
